@@ -60,7 +60,8 @@ resource "google_compute_instance_template" "buildkite_agent" {
   }
 
   metadata = {
-    enable-oslogin                          = "FALSE"
+    enable-oslogin                          = "TRUE"
+    block-project-ssh-keys                  = "TRUE"
     buildkite-token                         = var.buildkite_agent_token
     buildkite-token-secret                  = var.buildkite_agent_token_secret
     buildkite-queue                         = var.buildkite_queue
