@@ -63,6 +63,12 @@ resource "google_compute_subnetwork" "subnet_0" {
   # Enable private Google access for instances without external IPs
   private_ip_google_access = true
 
+  log_config {
+    aggregation_interval = "INTERVAL_10_MIN"
+    flow_sampling        = 0.5
+    metadata             = "EXCLUDE_ALL_METADATA"
+  }
+
   # Secondary IP range for pods if using GKE in the future
   dynamic "secondary_ip_range" {
     for_each = var.enable_secondary_ranges ? [1] : []
@@ -93,6 +99,12 @@ resource "google_compute_subnetwork" "subnet_1" {
 
   # Enable private Google access for instances without external IPs
   private_ip_google_access = true
+
+  log_config {
+    aggregation_interval = "INTERVAL_10_MIN"
+    flow_sampling        = 0.5
+    metadata             = "EXCLUDE_ALL_METADATA"
+  }
 
   # Secondary IP range for pods if using GKE in the future
   dynamic "secondary_ip_range" {
